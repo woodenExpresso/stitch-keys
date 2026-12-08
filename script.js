@@ -223,7 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (isOpen) {
             // Shuffle the stagger delays so notes arrive in a random order
             // each time the nav opens.
-            const delays = [0, 0.1, 0.2, 0.3, 0.4];
+            const delays = [0, 0.1, 0.2, 0.3, 0.4, 0.5];
             for (let i = delays.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [delays[i], delays[j]] = [delays[j], delays[i]];
@@ -233,7 +233,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // and a fresh random stagger delay for every note.
             let di = 0;
             sideNav.querySelectorAll(".sticky-note").forEach(function (note) {
-                for (let i = 1; i <= 5; i++) {
+                for (let i = 1; i <= 6; i++) {
                     if (note.classList.contains("sticky-note--" + i)) {
                         const rot    = Math.round((Math.random() * 8 - 4) * 10) / 10; // ±4 °
                         const offset = Math.floor(Math.random() * 51);                 // 0–50 px
@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     note.style.transitionDelay = "0s";
                 });
                 slideInTimer = null;
-            }, 900); // 0.4 s delay + 0.4 s duration + small buffer
+            }, 1050); // 0.5 s delay + 0.4 s duration + small buffer
         } else {
             // Cancel the timer if the nav is closed before it fires.
             if (slideInTimer) { clearTimeout(slideInTimer); slideInTimer = null; }
@@ -277,11 +277,11 @@ document.addEventListener("DOMContentLoaded", function () {
     //
     // currentRotations is a shared mutable map so that fresh random tilts set
     // on each open are instantly visible to the drag handlers of every note.
-    const currentRotations = { 1: -2, 2: 1.5, 3: -1, 4: 2, 5: -1.5 };
+    const currentRotations = { 1: -2, 2: 1.5, 3: -1, 4: 2, 5: -1.5, 6: 1 };
 
     sideNav.querySelectorAll(".sticky-note").forEach(function (note) {
         let noteIndex = 0;
-        for (let i = 1; i <= 5; i++) {
+        for (let i = 1; i <= 6; i++) {
             if (note.classList.contains("sticky-note--" + i)) { noteIndex = i; break; }
         }
 
@@ -1008,11 +1008,11 @@ document.addEventListener("DOMContentLoaded", function () {
     var BB_R = 3, BB_NX = 14, BB_NW = 15, BB_NH = 4, BB_BH = 44;
 
     var BB_CATS = [
-        { id: 'trigger',  label: 'Triggers',  color: '#c27820', shape: 'hat'   },
-        { id: 'keyboard', label: 'Keyboard',  color: '#2d6cb8', shape: 'tab'   },
-        { id: 'system',   label: 'System',    color: '#7040c0', shape: 'round' },
-        { id: 'layer',    label: 'Layer',     color: '#b85818', shape: 'step'  },
-        { id: 'flow',     label: 'Flow',      color: '#1a9068', shape: 'arrow' }
+        { id: 'trigger',  label: 'Triggers',  color: '#1e3a90', shape: 'hat',   bg: 'rgba(30,58,144,0.10)'   },
+        { id: 'keyboard', label: 'Keyboard',  color: '#2878e8', shape: 'tab',   bg: 'rgba(40,120,232,0.10)'  },
+        { id: 'system',   label: 'System',    color: '#48a8f0', shape: 'round', bg: 'rgba(72,168,240,0.09)'  },
+        { id: 'layer',    label: 'Layer',     color: '#18b0d0', shape: 'step',  bg: 'rgba(24,176,208,0.09)'  },
+        { id: 'flow',     label: 'Flow',      color: '#5865d0', shape: 'arrow', bg: 'rgba(88,101,208,0.09)'  }
     ];
     var BB_BLOCKS = {
         on_press:       { cat: 'trigger',  hat: true,  label: 'When key is pressed',       inputs: [] },
@@ -3473,8 +3473,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function bbSvgPathHat(w, h) {
-        var nx = 14, nw = 15, nh = 4, r = 1;
-        return 'M' + r + ' 0 Q' + (w*0.12) + ' ' + (-h*0.38) + ' ' + (w*0.5) + ' ' + (-h*0.34) + ' Q' + (w*0.88) + ' ' + (-h*0.28) + ' ' + w + ' ' + r + ' L' + w + ' ' + (h-r) + ' Q' + w + ' ' + h + ' ' + (w-r) + ' ' + h + ' L' + (nx+nw) + ' ' + h + ' L' + (nx+nw) + ' ' + (h+nh) + ' L' + nx + ' ' + (h+nh) + ' L' + nx + ' ' + h + ' L' + r + ' ' + h + ' Q0 ' + h + ' 0 ' + (h-r) + ' L0 ' + r + ' Q0 0 ' + r + ' 0 Z';
+        var nx = 14, nw = 15, nh = 4;
+        var hh = Math.round(h * 0.38);
+        var cw = Math.round(w * 0.12);
+        return 'M0 0 L' + cw + ' ' + (-hh) + ' L' + (w-cw) + ' ' + (-hh) + ' L' + w + ' 0 L' + w + ' ' + (h-1) + ' Q' + w + ' ' + h + ' ' + (w-1) + ' ' + h + ' L' + (nx+nw) + ' ' + h + ' L' + (nx+nw) + ' ' + (h+nh) + ' L' + nx + ' ' + (h+nh) + ' L' + nx + ' ' + h + ' L1 ' + h + ' Q0 ' + h + ' 0 ' + (h-1) + ' L0 0 Z';
     }
 
     function bbSvgPathRound(w, h) {
@@ -3728,19 +3730,25 @@ document.addEventListener("DOMContentLoaded", function () {
         palette.innerHTML = '';
 
         BB_CATS.forEach(function(cat) {
+            var section = document.createElement('div');
+            section.className = 'bb-palette-section';
+            section.style.background = cat.bg;
+
             var hd = document.createElement('div');
             hd.className = 'bb-palette-cat-hd';
             hd.textContent = cat.label;
             hd.style.borderLeft = '2px solid ' + cat.color;
             hd.style.paddingLeft = '7px';
             hd.style.color = cat.color;
-            palette.appendChild(hd);
+            section.appendChild(hd);
 
             Object.keys(BB_BLOCKS).forEach(function(type) {
                 var def = BB_BLOCKS[type];
                 if (def.cat !== cat.id) return;
-                palette.appendChild(makePaletteBlockEl(type, def, cat));
+                section.appendChild(makePaletteBlockEl(type, def, cat));
             });
+
+            palette.appendChild(section);
         });
     }
 

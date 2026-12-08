@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Exo+2:wght@400;600;700&family=Rubik:wght@400;500&display=swap">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
     <div class="header-fill" aria-hidden="true"></div>
@@ -84,11 +84,15 @@
                         <div class="letter-square" role="button" tabindex="0" data-letter="s">s</div>
                     </div>
                 </div>
-                <h3>Shape the way you interact with your electronics</h3>
+                <h1>Shape the way you interact with your electronics</h1>
+                <div class="hero-cta">
+                    <a href="configure.html" class="hero-btn">Configure your keys →</a>
+                    <a href="signup.html" class="hero-btn hero-btn--secondary">Stay updated</a>
+                </div>
                 <div class="intro-media-row">
                     <div class="video-placeholder">
                         <video autoplay loop muted playsinline>
-                            <source src="animation/magnetic.mkv" type="video/x-matroska">
+                            <source src="animation/magnetic.mp4" type="video/mp4">
                         </video>
                     </div>
                     <h3>Connect these keys magnetically and arrange them however you like.</h3>
@@ -97,32 +101,32 @@
                     <h3>Slide the keys across each other to make dynamic &amp; unique keyboards</h3>
                     <div class="video-placeholder">
                         <video autoplay loop muted playsinline>
-                            <source src="animation/slide.mkv" type="video/x-matroska">
+                            <source src="animation/slide.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>
                 <div class="intro-media-row">
                     <div class="video-placeholder">
                         <video autoplay loop muted playsinline>
-                            <source src="animation/shortcuts50.mkv" type="video/x-matroska">
+                            <source src="animation/shortcuts50.mp4" type="video/mp4">
                         </video>
                     </div>
                     <h3>Assign any shortcut to these keys. You are also able to assign complex tasks</h3>
                 </div>
-                <br><br><br><br><br><br>
             </section>
             <section id="text">
                 <h2>Products</h2>
+                <p class="products-lead">Mix and match — start with a few keys and build from there. Each key connects magnetically and can be reprogrammed at any time.</p>
                 <div class="products-videos">
                     <div class="products-video">
                         <video autoplay loop muted playsinline>
-                            <source src="animation/kit1.mkv" type="video/x-matroska">
+                            <source src="animation/kit1.mp4" type="video/mp4">
                         </video>
                     </div>
-                    <p class="products-text">Buy a few of these buttons and connect them like building blocks. You can configure these buttons into any shape that you want &amp; edit what each of these buttons can do</p>
+                    <p class="products-text">Snap together any shape. Configure every key from your browser — shortcuts, macros, or full scripts. Add more keys whenever you need them.</p>
                     <div class="products-video">
                         <video autoplay loop muted playsinline>
-                            <source src="animation/kit2.mkv" type="video/x-matroska">
+                            <source src="animation/kit2.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="products-video products-video--img">
@@ -158,74 +162,9 @@
                     </div>
                 </div>
             </section>
-            <section id="download">
-                <h2>Macro Recorder</h2>
-                <p class="dl-intro">Record any sequence of key presses and mouse clicks, edit the timing, then play it back — from any app — with one keystroke. Free desktop app for Windows &amp; Mac.</p>
-
-                <div class="dl-feature-grid">
-                    <div class="dl-feature">
-                        <span class="dl-feature__icon">REC</span>
-                        <div>
-                            <strong>Record &amp; play</strong>
-                            <span>Capture keyboard and mouse events globally, then replay them exactly.</span>
-                        </div>
-                    </div>
-                    <div class="dl-feature">
-                        <span class="dl-feature__icon">ED</span>
-                        <div>
-                            <strong>Edit timing</strong>
-                            <span>Double-click any event to adjust its delay. Reorder, duplicate, or delete rows.</span>
-                        </div>
-                    </div>
-                    <div class="dl-feature">
-                        <span class="dl-feature__icon">2x</span>
-                        <div>
-                            <strong>Repeat &amp; speed</strong>
-                            <span>Loop a macro N times at 0.25× to 4× speed. Add a countdown before it starts.</span>
-                        </div>
-                    </div>
-                    <div class="dl-feature">
-                        <span class="dl-feature__icon">F9</span>
-                        <div>
-                            <strong>Global hotkey</strong>
-                            <span>Press F9 from any application to trigger playback without switching windows.</span>
-                        </div>
-                    </div>
-                    <div class="dl-feature">
-                        <span class="dl-feature__icon">Z</span>
-                        <div>
-                            <strong>Undo &amp; insert</strong>
-                            <span>50-step undo history. Insert key presses or mouse clicks at any position.</span>
-                        </div>
-                    </div>
-                    <div class="dl-feature">
-                        <span class="dl-feature__icon">XY</span>
-                        <div>
-                            <strong>Relative mouse</strong>
-                            <span>Offset all mouse coordinates so your macro works wherever your window is.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="dl-buttons">
-                    <a class="dl-btn dl-btn--primary"
-                       href="https://github.com/woodenExpresso/stitch-keys/releases/latest/download/StitchKeys-MacroRecorder-Windows.exe"
-                       target="_blank" rel="noopener noreferrer">
-                        <svg class="dl-btn__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v9.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V3a1 1 0 011-1z"/><path d="M3 15a1 1 0 011 1h12a1 1 0 110 2H4a1 1 0 01-1-1v-1a1 1 0 011-1z"/></svg>
-                        Download for Windows
-                    </a>
-                    <a class="dl-btn dl-btn--secondary"
-                       href="https://github.com/woodenExpresso/stitch-keys/releases/latest/download/StitchKeys-MacroRecorder-Mac"
-                       target="_blank" rel="noopener noreferrer">
-                        <svg class="dl-btn__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v9.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V3a1 1 0 011-1z"/><path d="M3 15a1 1 0 011 1h12a1 1 0 110 2H4a1 1 0 01-1-1v-1a1 1 0 011-1z"/></svg>
-                        Download for Mac
-                    </a>
-                </div>
-                <p class="dl-note">Also available on <a href="https://github.com/woodenExpresso/stitch-keys/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> · Free &amp; open source</p>
-            </section>
 
             <section id="section1">
-                <h2>Future Goals</h2>
+                <h2>Current Goals</h2>
                 <div class="fg-images">
                     <div class="fg-row fg-row--top">
                         <div class="fg-img">
@@ -274,6 +213,6 @@ The main purpose of this version is to help me make the configuration version of
         </main>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>

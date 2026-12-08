@@ -613,6 +613,22 @@
     background: rgba(212, 216, 224, 0.15);
 }
 
+.cfg-divider--feature {
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: transparent;
+    background: linear-gradient(90deg, #e8dfc8, #c9882a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    margin: 2.5rem 0 1.25rem;
+}
+
+.cfg-divider--feature::before,
+.cfg-divider--feature::after {
+    background: rgba(201, 136, 42, 0.3);
+}
+
 .cfg-load-row {
     display: flex;
     gap: 10px;
@@ -1881,6 +1897,13 @@ input.kmap-layout-badge:focus {
 }
 .bb-palette-cat-hd:first-child { margin-top: 0; padding-top: 0.2rem; }
 
+.bb-palette-section {
+    border-radius: 5px;
+    margin-bottom: 3px;
+    padding-bottom: 4px;
+    overflow: hidden;
+}
+
 .bb-palette-block {
     cursor: grab;
     user-select: none;
@@ -2181,6 +2204,60 @@ input.kmap-layout-badge:focus {
 
     .cfg-modal-display {
         font-size: 1.8rem;
+    }
+
+    /* Load layout row: stack input + button vertically */
+    .cfg-load-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cfg-code-input {
+        width: 100%;
+    }
+
+    /* Profile banner: stack on small screens */
+    .cfg-profile-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    /* Block Builder: stack palette above canvas */
+    .bb-workspace {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .bb-editor {
+        flex-direction: column;
+    }
+
+    .bb-palette {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: none;
+        border-bottom: 1px solid rgba(115,144,185,0.12);
+        max-height: 130px;
+        padding: 6px;
+        gap: 4px;
+    }
+
+    .bb-palette-label {
+        display: none;
+    }
+
+    .bb-header-row {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    /* Assign actions: smaller gap */
+    .cfg-assign-actions {
+        gap: 6px;
     }
 }
 

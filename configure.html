@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Exo+2:wght@400;600;700&family=Rubik:wght@400;500&display=swap">
     <link rel="stylesheet" href="style.css?v=2">
-    <link rel="stylesheet" href="configure.css?v=7">
+    <link rel="stylesheet" href="configure.css?v=8">
 </head>
 <body class="page--configure">
     <div class="header-fill" aria-hidden="true"></div>
@@ -62,6 +62,68 @@
                         <button class="cfg-btn" id="cfgLoadBtn">Load</button>
                     </div>
                     <p class="cfg-status" id="cfgLoadStatus"></p>
+
+                    <div class="cfg-divider cfg-divider--feature">Macro Recorder</div>
+                    <p class="dl-intro">Record any sequence of key presses and mouse clicks, edit the timing, then play it back — from any app — with one keystroke. Free desktop app for Windows &amp; Mac.</p>
+                    <div class="dl-buttons">
+                        <a class="dl-btn dl-btn--primary"
+                           href="https://github.com/woodenExpresso/stitch-keys/releases/latest/download/StitchKeys-MacroRecorder-Windows.exe"
+                           target="_blank" rel="noopener noreferrer">
+                            <svg class="dl-btn__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v9.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V3a1 1 0 011-1z"/><path d="M3 15a1 1 0 011 1h12a1 1 0 110 2H4a1 1 0 01-1-1v-1a1 1 0 011-1z"/></svg>
+                            Download for Windows
+                        </a>
+                        <a class="dl-btn dl-btn--secondary"
+                           href="https://github.com/woodenExpresso/stitch-keys/releases/latest/download/StitchKeys-MacroRecorder-Mac"
+                           target="_blank" rel="noopener noreferrer">
+                            <svg class="dl-btn__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v9.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V3a1 1 0 011-1z"/><path d="M3 15a1 1 0 011 1h12a1 1 0 110 2H4a1 1 0 01-1-1v-1a1 1 0 011-1z"/></svg>
+                            Download for Mac
+                        </a>
+                    </div>
+                    <div class="dl-feature-grid">
+                        <div class="dl-feature">
+                            <span class="dl-feature__icon">REC</span>
+                            <div>
+                                <strong>Record &amp; play</strong>
+                                <span>Capture keyboard and mouse events globally, then replay them exactly.</span>
+                            </div>
+                        </div>
+                        <div class="dl-feature">
+                            <span class="dl-feature__icon">ED</span>
+                            <div>
+                                <strong>Edit timing</strong>
+                                <span>Double-click any event to adjust its delay. Reorder, duplicate, or delete rows.</span>
+                            </div>
+                        </div>
+                        <div class="dl-feature">
+                            <span class="dl-feature__icon">2x</span>
+                            <div>
+                                <strong>Repeat &amp; speed</strong>
+                                <span>Loop a macro N times at 0.25× to 4× speed. Add a countdown before it starts.</span>
+                            </div>
+                        </div>
+                        <div class="dl-feature">
+                            <span class="dl-feature__icon">F9</span>
+                            <div>
+                                <strong>Global hotkey</strong>
+                                <span>Press F9 from any application to trigger playback without switching windows.</span>
+                            </div>
+                        </div>
+                        <div class="dl-feature">
+                            <span class="dl-feature__icon">Z</span>
+                            <div>
+                                <strong>Undo &amp; insert</strong>
+                                <span>50-step undo history. Insert key presses or mouse clicks at any position.</span>
+                            </div>
+                        </div>
+                        <div class="dl-feature">
+                            <span class="dl-feature__icon">XY</span>
+                            <div>
+                                <strong>Relative mouse</strong>
+                                <span>Offset all mouse coordinates so your macro works wherever your window is.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="dl-note">Also available on <a href="https://github.com/woodenExpresso/stitch-keys/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> · Free &amp; open source</p>
                 </div>
 
                 <!-- Step 2: Assign shortcuts -->
@@ -333,6 +395,6 @@
         </main>
     </div>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=14"></script>
 </body>
 </html>
